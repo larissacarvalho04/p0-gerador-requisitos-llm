@@ -1,10 +1,14 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+def load_config():
+    load_dotenv()
 
-if not GEMINI_API_KEY:
-    raise ValueError("GEMINI_API_KEY não foi configurada.")
+    api_key = os.getenv("GEMINI_API_KEY")
+    model = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash"
+
+    if not api_key or not api_key.strip():
+        raise ValueError("GEMINI_API_KEY não foi configurada.")
+
+    return api_key.strip(), model

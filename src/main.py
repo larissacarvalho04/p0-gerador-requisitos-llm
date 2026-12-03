@@ -8,10 +8,17 @@ def main():
         "\nDescreva seu projeto de software:\n"
     )
 
-    requirements = generate_functional_requirements(project_description)
+    try:
+        requirements = generate_functional_requirements(project_description)
 
-    print("\nREQUISITOS FUNCIONAIS SUGERIDOS\n")
-    print(requirements)
+        print("\nREQUISITOS FUNCIONAIS SUGERIDOS\n")
+        print(requirements)
+
+    except ValueError as error:
+        print(f"\nEntrada inválida: {error}")
+
+    except RuntimeError as error:
+        print(f"\nNão foi possível gerar os requisitos: {error}")
 
 
 if __name__ == "__main__":
