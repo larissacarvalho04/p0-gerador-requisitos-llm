@@ -1,8 +1,12 @@
 import textwrap
+
 from src.gemini_client import generate_response
 
 
 def generate_functional_requirements(project_description):
+    if not isinstance(project_description, str) or not project_description.strip():
+        raise ValueError("A descrição do projeto não pode estar vazia.")
+
     prompt = textwrap.dedent(f"""
         Você é um analista de requisitos de software.
 
@@ -42,4 +46,9 @@ def generate_functional_requirements(project_description):
         </descricao>
     """).strip()
 
-    return generate_response(prompt)
+    response = generate_response(prompt)
+
+    if not isinstance(response, str) or not response.strip():
+        raise RuntimeError("O Gemini não retornou uma resposta válida.")
+
+    return response.strip()
