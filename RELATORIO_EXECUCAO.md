@@ -54,11 +54,15 @@ Foram implementadas melhorias para ampliar a confiabilidade e o acompanhamento d
 
 **Justificativa:** permite integrar um LLM à aplicação por meio de uma API, atendendo ao objetivo do projeto.
 
+**Alternativa considerada:** utilização do LLM institucional disponibilizado para a atividade.
+
 **Decisão 2 — Interface pelo terminal**
 
 **Decisão:** desenvolver uma aplicação local com interface CLI.
 
-**Justificativa:** reduz a complexidade e mantém o foco na integração com o LLM.
+**Justificativa:** reduz a complexidade e mantém o foco na integração com o LLM, atendendo à proposta de desenvolver uma aplicação simples.
+
+**Alternativa considerada:** desenvolver uma interface gráfica para interação com o usuário.
 
 **Decisão 3 — Organização em módulos**
 
@@ -66,11 +70,15 @@ Foram implementadas melhorias para ampliar a confiabilidade e o acompanhamento d
 
 **Justificativa:** facilita a compreensão, a manutenção e a evolução do código.
 
+**Alternativa considerada:** implementação de toda a lógica em um único arquivo.
+
 **Decisão 4 — Testes automatizados e logs**
 
 **Decisão:** utilizar `unittest` e `unittest.mock` para os testes e o módulo `logging` para registrar eventos da aplicação.
 
 **Justificativa:** os testes permitem verificar diferentes comportamentos sem depender de chamadas reais à API, enquanto os logs auxiliam no acompanhamento da execução e na identificação de falhas.
+
+**Alternativa considerada:** realização apenas de testes manuais e acompanhamento da execução pelo terminal.
 
 ## 4. Testes e verificações
 
@@ -110,7 +118,7 @@ Também foi necessário garantir que a ausência de credenciais não impedisse a
 
 Durante o nível Avançado, foi necessário compreender a utilização de simulações para testar os diferentes comportamentos da comunicação com a API sem realizar requisições reais.
 
-As dificuldades foram tratadas durante o desenvolvimento e não permanecem como problemas conhecidos nesta etapa.
+As dificuldades técnicas foram tratadas durante o desenvolvimento. Entretanto, permanece uma limitação relacionada à interpretação do modelo: funcionalidades convencionais que não foram expressamente descritas podem ser classificadas como inferências. Essa limitação foi identificada durante as verificações e é considerada na avaliação dos resultados gerados.
 
 ## 6. Utilização de inteligência artificial no desenvolvimento
 

@@ -106,6 +106,10 @@ Caso essa variável não seja definida, a aplicação utiliza a configuração p
 
 **Importante:** o arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub. O projeto já possui regras no `.gitignore` para evitar seu versionamento.
 
+Para obter uma chave de API, acesse o [Google AI Studio](https://aistudio.google.com/) e gere uma chave para utilizar a API do Gemini.
+
+A documentação oficial de integração está disponível no [Google Gen AI SDK](https://googleapis.github.io/python-genai/).
+
 ## Execução
 
 Com o ambiente virtual ativado e as variáveis configuradas, execute:
@@ -223,10 +227,12 @@ p0-gerador-requisitos-llm/
 
 ## Demonstração
 
-O link para o vídeo de demonstração será incluído na entrega final do projeto.
+Vídeo de demonstração do projeto, publicado no YouTube como não listado.
+
+**Link:** https://youtu.be/_PMYLzABmRE?si=OUjBALx9v8_YB68O
 
 ## Status do projeto
 
 Projeto desenvolvido no percurso P0 — Primeiro fluxo com LLM.
 
-Níveis Básico e Intermediário concluídos. Nível Avançado em desenvolvimento.
+Níveis Básico, Intermediário e Avançado concluídos.
