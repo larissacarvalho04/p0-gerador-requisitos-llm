@@ -1,7 +1,17 @@
+import logging
+
 from src.requirements_generator import generate_functional_requirements
 
 
 def main():
+    logging.basicConfig(
+        filename="app.log",
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s"
+    )
+
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+
     print("GERADOR DE REQUISITOS FUNCIONAIS")
 
     project_description = input(

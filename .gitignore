@@ -13,3 +13,6 @@ venv/
 
 # System
 .DS_Store
+
+# Logs
+app.log
