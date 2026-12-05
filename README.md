@@ -36,10 +36,11 @@ O uso de um Modelo de Linguagem de Grande Escala (LLM) permite realizar essa int
 
 ## Tecnologias utilizadas
 
-- Python
+- Python 3.10.12
 - Google Gemini
-- SDK `google-genai`
-- `python-dotenv`
+- `google-genai` 2.33.0
+- `python-dotenv` 1.2.4
+- `unittest` e `unittest.mock` para testes automatizados
 - Git e GitHub
 
 ## Pré-requisitos
@@ -92,6 +93,16 @@ GEMINI_MODEL=gemini-3.5-flash
 Substitua `sua_chave_aqui` por uma chave de API válida do Google Gemini.
 
 O modelo pode ser configurado pela variável `GEMINI_MODEL`.
+
+O limite máximo de tokens da resposta também pode ser configurado opcionalmente pela variável `GEMINI_MAX_OUTPUT_TOKENS`.
+
+Exemplo:
+
+```env
+GEMINI_MAX_OUTPUT_TOKENS=8192
+```
+
+Caso essa variável não seja definida, a aplicação utiliza a configuração padrão do modelo.
 
 **Importante:** o arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub. O projeto já possui regras no `.gitignore` para evitar seu versionamento.
 
@@ -152,21 +163,36 @@ A aplicação possui validações e mensagens específicas para situações como
 - Indisponibilidade temporária do serviço.
 - Resposta vazia ou inválida do modelo.
 
+## Logs
+
+A aplicação registra informações sobre o funcionamento da comunicação com o Google Gemini, incluindo o início e a conclusão das solicitações e a ocorrência de erros.
+
+Os registros são armazenados automaticamente no arquivo `app.log`, criado na raiz do projeto durante a execução.
+
+Os logs não armazenam a chave da API, a descrição do projeto ou o conteúdo das respostas geradas.
+
+O arquivo `app.log` está incluído no `.gitignore` e não deve ser enviado ao GitHub.
+
 ## Testes e verificações
 
-Durante o desenvolvimento do nível Intermediário, foram realizadas verificações manuais e simulações de falhas para avaliar o comportamento da aplicação em situações de sucesso e erro.
+A aplicação possui testes automatizados desenvolvidos com `unittest` e `unittest.mock`, sem necessidade de chamadas reais à API do Google Gemini durante sua execução.
 
-**Teste real:** o funcionamento principal foi verificado com chamadas reais ao Google Gemini, utilizando uma chave de API válida.
+Atualmente, são 16 testes automatizados, distribuídos em dois arquivos:
 
-Para reproduzir essa verificação, configure o arquivo `.env` e execute a aplicação conforme as instruções da seção Execução.
+- `test_config.py`: verifica o carregamento e a validação das configurações.
+- `test_gemini_client.py`: verifica a geração de respostas, o tratamento de erros da API e as situações de falha na comunicação.
 
-Também foram realizadas verificações locais de entrada vazia, entrada com tipo inválido e ausência de credencial.
+Para executar os testes:
 
-**Testes simulados:** os erros de autenticação, limite de requisições, indisponibilidade do serviço, falha de comunicação, timeout e respostas inesperadas foram simulados utilizando recursos do Python, sem realizar chamadas reais ao Gemini.
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Além dos testes automatizados, foram realizadas chamadas reais ao Gemini para verificar o funcionamento da aplicação.
+
+Também foi realizada uma validação em ambiente virtual limpo, com instalação das dependências pelo `requirements.txt`, execução dos testes automatizados e execução da aplicação.
 
 Os cenários verificados e seus resultados estão registrados no arquivo `RELATORIO_EXECUCAO.md`.
-
-**Observação:** as verificações realizadas nesta etapa não constituem uma suíte de testes automatizados. As simulações foram executadas pontualmente durante o desenvolvimento. A implementação de testes automatizados estruturados está prevista para o nível Avançado.
 
 ## Estrutura do projeto
 
@@ -179,14 +205,14 @@ p0-gerador-requisitos-llm/
 │   ├── gemini_client.py
 │   └── requirements_generator.py
 ├── tests/
+│   ├── test_config.py
+│   └── test_gemini_client.py
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 ├── README.md
 └── RELATORIO_EXECUCAO.md
 ```
-
-A pasta `tests/` está reservada para a organização dos testes automatizados previstos para o nível Avançado.
 
 ## Limitações
 
